@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: livebook-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: livebook
+      POSTGRES_USER: livebook
+      POSTGRES_PASSWORD: livebook_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - livebook_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U livebook -d livebook"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  livebook_pgdata:
